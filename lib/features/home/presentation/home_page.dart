@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../onboarding/presentation/onboarding_page.dart';
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
@@ -43,10 +45,26 @@ class HomePage extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const OnboardingPage(),
+                ),
+              ),
+              icon: const Icon(Icons.person_add_alt_1_rounded),
+              label: const Text('Entra nella community'),
+              style: FilledButton.styleFrom(
+                minimumSize: const Size.fromHeight(54),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
               onPressed: () {},
               icon: const Icon(Icons.add_rounded),
               label: const Text('Crea una partita'),
-              style: FilledButton.styleFrom(
+              style: OutlinedButton.styleFrom(
                 minimumSize: const Size.fromHeight(54),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
